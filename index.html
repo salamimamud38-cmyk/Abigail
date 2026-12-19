@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Surprise For Abigail 🎀</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+body{background:#fff7fb;color:#5b3a4a;text-align:center;min-height:100vh;overflow-x:hidden}
+.page{display:none;min-height:100vh;padding:45px 22px;flex-direction:column;align-items:center;justify-content:center}
+.page.active{display:flex}
+.bow{width:120px;height:120px;background:#ff7eb9;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:55px}
+h1{color:#ff4f9a;margin:22px 0 12px;font-size:36px}
+p{line-height:1.7;font-size:17px;max-width:520px}
+.bar{width:260px;height:8px;background:#ffd6e8;border-radius:20px;margin-top:25px;overflow:hidden}
+.bar div{height:100%;width:0;background:#ff4f9a;animation:load 2.2s forwards}
+@keyframes load{to{width:100%}}
+.envelope{width:300px;height:190px;background:#e51f3d;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:70px;cursor:pointer;box-shadow:0 20px 40px #ff4f9a44;animation:float 2s infinite}
+@keyframes float{50%{transform:translateY(-10px)}}
+.btn{margin-top:30px;width:min(340px,90vw);padding:16px;border:0;border-radius:30px;background:#ff7eb9;color:white;font-size:17px;font-weight:700;cursor:pointer}
+.dots{font-size:28px;letter-spacing:14px;color:#ff4f9a;margin:20px}
+.pad{display:grid;grid-template-columns:repeat(3,82px);gap:14px;background:#fff0f6;padding:22px;border-radius:28px}
+.pad button{height:72px;border:0;border-radius:18px;background:white;color:#ff4f9a;font-size:24px;cursor:pointer}
+.pad button:active{background:#ff7eb9;color:white}
+.big{font-size:105px}
+.card{background:white;border-radius:28px;padding:30px 24px;max-width:560px;box-shadow:0 15px 40px #ff4f9a22;text-align:left;max-height:62vh;overflow:auto}
+.card p{margin-bottom:18px}
+.photos{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:420px;width:100%}
+.photos div{height:150px;background:#ffe3ef;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:45px}
+.heart{position:fixed;top:-30px;animation:fall 5s linear forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(110vh);opacity:0}}
+.confetti{position:fixed;top:45%;left:50%;pointer-events:none;animation:burst 1.6s forwards}
+@keyframes burst{to{transform:translate(var(--x),var(--y)) rotate(720deg);opacity:0}}
+</style>
+</head>
+<body>
+
+<section class="page active" id="p1">
+  <div class="bow">🎀</div>
+  <h1>Preparing your surprise...</h1>
+  <div class="bar"><div></div></div>
+</section>
+
+<section class="page" id="p2">
+  <div class="envelope" onclick="go(3)">🤍</div>
+  <button class="btn" onclick="go(3)">Click the envelope 💌</button>
+</section>
+
+<section class="page" id="p3">
+  <div class="big">🧸</div>
+  <h1>HALOO ABIGAILLL 👋💕</h1>
+  <p>Before opening your surprise, enter your special birthday PIN first.</p>
+  <div class="dots" id="dots">○○○○</div>
+  <div class="pad" id="pad"></div>
+  <p style="margin-top:16px;color:#ff7eb9">clue: your birthday 🎂</p>
+</section>
+
+<section class="page" id="p4">
+  <div class="big">🫂</div>
+  <h1>Thank You 💕</h1>
+  <p>May your days always be filled with happiness, love, laughter, and many sweet memories.</p>
+  <button class="btn" onclick="go(5)">Next 🎀</button>
+</section>
+
+<section class="page" id="p5">
+  <div class="big">🩷</div>
+  <h1>Love You, My Hg ✨</h1>
+  <p>May your smile always be bright, may your heart always be happy, and may your days always be filled with wonder.</p>
+  <p style="margin-top:18px">Thank you very much, Abigail... 💕</p>
+  <button class="btn" onclick="go(6);typeLetter()">Open Letter 💌</button>
+</section>
+
+<section class="page" id="p6">
+  <h1>A Small Letter 💌</h1>
+  <div class="card"><p><b>For you 🫵</b></p><p id="letter"></p></div>
+  <button class="btn" onclick="go(7)">Next 💖</button>
+</section>
+
+<section class="page" id="p7">
+  <div class="card" style="text-align:center">
+    <div class="big">🐰</div>
+    <div style="font-size:70px;margin-top:-45px">🩷</div>
+    <button class="btn" onclick="go(8)">💖 Tap Love</button>
+  </div>
+</section>
+
+<section class="page" id="p8">
+  <div class="photos">
+    <div>💄</div><div>🎨</div><div>🖤</div><div>🩷</div><div>🎧</div><div>✨</div>
+  </div>
+  <h1>THANK YOU FOR BEING IN MY LIFE<br>I LOVE YOU! 💖</h1>
+  <button class="btn" onclick="location.reload()">🎀 Replay</button>
+</section>
+
+<script>
+const PIN="1234"; let entered="";
+function go(n){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('p'+n).classList.add('active'); burst();
+}
+setTimeout(()=>go(2),2400);
+
+[1,2,3,4,5,6,7,8,9,'',0,'⌫'].forEach(k=>{
+  let b=document.createElement('button'); b.textContent=k;
+  b.onclick=()=>{
+    if(k==='⌫') entered=entered.slice(0,-1);
+    else if(k!=='' && entered.length<4) entered+=k;
+    document.getElementById('dots').textContent='●'.repeat(entered.length)+'○'.repeat(4-entered.length);
+    if(entered.length===4){
+      if(entered===PIN) setTimeout(()=>go(4),400);
+      else {alert('Wrong PIN, try again 🩷'); entered=''; document.getElementById('dots').textContent='○○○○';}
+    }
+  };
+  document.getElementById('pad').appendChild(b);
+});
+
+const text=`Thank you, because since you came into my life, you slowly became one of the most important people to me. Thank you for being my close friend all this time, for staying with me, listening to my stories, and being one of the reasons I stay strong.
+
+At first we were just getting to know each other, then without realizing it, we became close. From simple chats and silly jokes, to stories we never tell anyone else.
+
+I never thought that in such a short time, you could become the most comfortable place for me. Thank you for listening to me when I am happy and when I am falling apart. Your presence truly means a lot.
+
+Sorry if I often trouble you, talk too much, expect too much, or make you tired of my attitude. I know I am not a perfect friend, but I truly care about you as my close friend. 🫂💕
+
+Whether we stay this close or life takes us on different paths, I hope we can always fix things with kindness. You will always be a beautiful part of my story.
+
+Thank you for being a home for stories that are hard to tell anyone else. Thank you for making my days feel lighter.
+
+May you always be happy, healthy, surrounded by people who love you, and may all your dreams come true one by one. 🖤🩷
+
+And if one day we get busy with our own lives, I hope you remember that there was someone who was very grateful to have met you.
+
+Thank you for everything. Stay being Abigail, okay? Never change. 💖
+
+From someone who will always pray for you.`;
+
+let typed=false;
+function typeLetter(){
+  if(typed) return; typed=true; let i=0;
+  let el=document.getElementById('letter');
+  let t=setInterval(()=>{ el.innerText=text.slice(0,++i); if(i>=text.length) clearInterval(t); },18);
+}
+function burst(){
+  for(let i=0;i<70;i++){
+    let c=document.createElement('div'); c.className='confetti';
+    c.textContent=['🩷','✨','🎀','💖'][Math.floor(Math.random()*4)];
+    c.style.setProperty('--x',(Math.random()*650-325)+'px');
+    c.style.setProperty('--y',(Math.random()*650-325)+'px');
+    document.body.appendChild(c); setTimeout(()=>c.remove(),1700);
+  }
+}
+setInterval(()=>{
+  let h=document.createElement('div'); h.className='heart'; h.textContent='💖';
+  h.style.left=Math.random()*100+'vw'; document.body.appendChild(h);
+  setTimeout(()=>h.remove(),5000);
+},700);
+</script>
+</body>
+</html>
